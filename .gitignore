@@ -1,0 +1,4 @@
+*.jks
+*.apk
+quelle/android/build/
+quelle/ipad/app/

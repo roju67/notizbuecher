@@ -1,0 +1,5 @@
+// Hält alle App-Dateien offline vor; bei neuer Version wird alles frisch geladen.
+const V = 'nb-b2fc681f0c', F = ["./", "app.js", "fonts/f0.ttf", "fonts/f1.ttf", "fonts/f2.ttf", "fonts/f3.ttf", "fonts/f4.ttf", "fonts/f5.ttf", "fonts/f6.ttf", "fonts/f7.ttf", "fonts/fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "lib/jspdf/2.5.1/jspdf.umd.min.js", "lib/pdf.js/3.11.174/pdf.min.js", "lib/pdf.js/3.11.174/pdf.worker.min.js", "manifest.webmanifest"];
+addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('nb-') && x !== V).map(x => caches.delete(x)))).then(() => clients.claim())));
+addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.open(V).then(c => e.request.mode === 'navigate' ? c.match('./') : c.match(e.request)).then(r => r || fetch(e.request))); });
